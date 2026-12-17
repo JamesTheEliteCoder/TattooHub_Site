@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" width="760" height="350">
+  <defs>
+    <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffac22"/><stop offset="1" stop-color="#e57400"/></linearGradient>
+    <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".13" stop-color="white"/><stop offset=".9" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+    <mask id="edges"><path fill="url(#fade)" d="M0 0h760v350H0z"/></mask>
+    <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle fill="#492000" opacity=".4" cx="1" cy="1" r=".7"/></pattern>
+    <pattern id="flats" width="13" height="12" patternUnits="userSpaceOnUse">
+      <path fill="#e19d48" opacity=".6" d="M1 2h2v2H1zM7 8h3v2H7z"/>
+      <path fill="#7b705c" d="M7 2h3v2H7zM1 8h2v2H1z"/>
+    </pattern>
+    <pattern id="ribs" width="6" height="8" patternUnits="userSpaceOnUse"><path d="M1 0v8" stroke="#958065" opacity=".55" stroke-width="1.5"/></pattern>
+    <pattern id="bands" width="4" height="6" patternUnits="userSpaceOnUse"><path d="M0 1h4" stroke="#766449" stroke-width="1.1"/></pattern>
+    <path id="glint" d="M0-12 1.8-2 9 0 1.8 2 0 12-1.8 2-9 0-1.8-2Z"/>
+    <clipPath id="disc"><circle cx="425" cy="198" r="134"/></clipPath>
+  </defs>
+  <g mask="url(#edges)">
+    <g fill="none" stroke="#a68651">
+      <circle cx="425" cy="198" r="145" stroke-width=".7" opacity=".56"/>
+      <circle cx="425" cy="198" r="159" stroke-dasharray="1 6" opacity=".55"/>
+    </g>
+    <circle cx="425" cy="198" r="134" fill="url(#sun)"/>
+    <circle cx="425" cy="198" r="134" fill="url(#dots)"/>
+    <g clip-path="url(#disc)" fill="#2b2219">
+      <path d="M280 152h71l-71 1zm2 13h91l-91 2zm-6 20h139l-139 2zm0 20h136l-136 4zm0 16h160l-160 4zm292-99h-50l50 2zm0 9h-72l72 1zm0 30H445l123 2zm0 22H402l166 2zm0 13H340l228 3zm0 14H373l195 4zm0 11H290l278 5z"/>
+      <path d="M280 242v-7h29v-5h11v-5h18v7h14v-12h27v8h23v-27h17v16h18v7h11v-17h19v6h34v-17h14v14h22v6h36v37H280z" opacity=".65"/>
+    </g>
+    <g fill="#ffae2e"><use href="#glint" transform="translate(248 118)"/><use href="#glint" transform="translate(603 94) scale(.83)"/><use href="#glint" transform="translate(655 163) scale(.62)"/></g>
+    <g fill="#e0c9a8"><use href="#glint" transform="translate(229 100) scale(.45)"/><use href="#glint" transform="translate(626 77) scale(.36)"/><use href="#glint" transform="translate(337 53) scale(.5)"/></g>
+    <g stroke="#756248" fill="#201e1a" stroke-width=".8">
+      <path d="M43 303v-28h19v-10h37v-18h8v-16h16v24h30v17h16v-54h37v30h14v-19h17v-14h25v39h8v-45h26v40h30v-11h32v-40h22v39h21v-33h41v24h23v-45h29v50h32v-33h24v-23h13v-6h19v56h26v-14h45v-15h17v56h12v-26h26v33h31v72z"/>
+      <path d="M106 238h18v42h-18zm142-14h12v55h-12zm407-18h12v61h-12zm38 29h6v33h-6z" fill="url(#flats)" stroke="none"/>
+    </g>
+    <!-- Hillbrow tower -->
+    <g fill="#100f0e" stroke="#8d6f45" stroke-width=".75">
+      <path d="M467 261l5-133h9l5 133zM474 82l1-43h3l2 43z"/>
+      <path d="M476.5 9v30m-4 21h8m-7-6h6" fill="none" stroke="#b89358" stroke-width="1.45"/>
+      <path d="M455 94h43l-4 6v12l4 3v3l-8 2-6 15h-15l-7-15-8-2v-3l4-3v-12z"/>
+      <path d="M471 79h11v5l9 4v6h-30v-6l10-4z"/>
+      <path stroke="#b18141" fill="none" d="M460 102h33m-33 6h33m-38 9h42m-34-27h27m-17 48-3 90"/>
+      <circle cx="476.5" cy="10" r="1.9" fill="#ff9900" stroke="none"/>
+    </g>
+    <!-- Cylindrical tower and central office blocks -->
+    <g fill="#121110" stroke="#806b4b" stroke-width="1">
+      <path d="M581 267V145q22-6 44 0v124z"/>
+      <path d="M581 155q22-6 44 0v107h-44z" fill="url(#bands)"/>
+      <path d="M613 154l8 1v112h-8z" fill="#141210" stroke="none"/>
+      <path d="M584 150q18-5 37-1" fill="none" stroke="#f49b31" stroke-width="2.7"/>
+      <path d="M351 259v-80h27v77zm-5-80v-6h36v6zM358 172v-7h13v7m-7-7v-22m9 28v-12"/>
+      <path d="M354 184h17v75h-17z" fill="url(#flats)" stroke="none"/>
+      <path d="M395 267V149l28-7 15 5v119z"/>
+      <path d="M397 152l25-6v116h-25z" fill="url(#ribs)" stroke="none"/>
+      <path d="M423 143v122m5-112v78m5-78v78m-23-85v-12" stroke-width=".9"/>
+      <path d="M510 277v-93h39v93zM514 184v-9h22v9m-12-9v-21"/>
+      <path d="M514 189h31v77h-31zm-62 53h16v29h-16z" fill="url(#bands)" stroke="none"/>
+      <path d="M276 269v-39h25v32h34v-15h49v9h28v-31h36v28h22v-15h28v-24h24v32h14v-14h14v-18h37v19h19v-25h30v50h34v25h42v32H276z"/>
+      <path d="M556 219h28v52h-28zm54-6h17v34h-17zm-109 5h15v43h-15zm-82 12h21v28h-21zm-77 22h38v24h-38z" fill="url(#flats)" stroke="none"/>
+    </g>
+    <path fill="#0c0c0b" stroke="#68583d" d="M0 336v-29h43v-9h24v-16h50v-15h10v-11h27v9h32v15h39v-12h25v19h21v-18h38v-6h14v14h66v-16h32v8h48v-8h22v10h34v-15h44v20h14v-13h23v-10h16v6h45v-15h26v32h20v14h37v56H0z"/>
+    <!-- A sweeping cable-stayed bridge -->
+    <g stroke="#c6a36e" fill="none">
+      <path d="M187 158 64 321m123-154L84 318m103-142L105 314m82-128-60 125m60-114-39 112m39-103-20 100m26-148 109 132m-109-123 91 125m-91-116 72 118m-72-108 53 110m-53-99 35 102m-35-93 17 95" stroke-width="1.1"/>
+      <path d="M329 207l-73 88m73-81-59 80m59-73-42 70m42-63-26 61m26-54-12 53m16-81 94 71m-94-64 77 65m-77-58 60 60m-60-53 43 54m-43-47 26 49m-26-42 11 42" stroke-width=".95"/>
+      <path fill="#141310" stroke-width="1.3" d="M182 309l4-157h7l5 155zm144-21 3-85h4l4 83z"/>
+      <path d="M191 154v151m142-96v76" stroke="#ff9d17" stroke-width="2.6"/>
+      <path d="M0 329Q234 287 489 275L760 302v11l-271-28Q232 298 0 342z" fill="#0c0c0b" stroke-width="1.3"/>
+      <path d="M0 324Q235 283 489 271l271 27" stroke-width=".9"/>
+      <path d="M114 324v26m75-36v36m78-49v49m65-55v55m82-61v61m145-57v57m92-48v48" stroke="#76644c" stroke-width="4"/>
+    </g>
+    <path fill="#0c0c0b" d="M0 349l66-9h61l50-12 38-1 56-7h54l37-8 103-8 39 1 49-8 24 4 36 15 59-2 88 12v30H0z"/>
+    <path stroke="#ffa32b" opacity=".68" fill="none" d="M246 326l62-7m7 0 42-2m127-16 52-5m-518 46 77-13m315-30 23-3m-52 20 131-10"/>
+  </g>
+</svg>

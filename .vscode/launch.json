@@ -1,0 +1,19 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Tattoo Hub · Open in browser",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/tools/preview.cjs",
+      "cwd": "${workspaceFolder}",
+      "console": "internalConsole",
+      "outputCapture": "std",
+      "serverReadyAction": {
+        "pattern": "Preview at (http://127\\.0\\.0\\.1:\\d+/)",
+        "uriFormat": "%s",
+        "action": "openExternally"
+      }
+    }
+  ]
+}
