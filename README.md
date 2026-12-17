@@ -1,57 +1,52 @@
-# Tattoo Hub Braam
+# <img src="assets/icon.svg" width="30" alt=""> Tattoo Hub
 
-Phase 3 · Private studio pitch · Braamfontein, Johannesburg
+Tattoo Hub is a responsive web app for trying out tattoo designs on a customisable 3D body. You can take the same sketch from the inside of your forearm to the outside, move it closer to your wrist and rotate the model to see how it looks from different angles.
 
-## Open the website
+I built the app with **HTML, CSS and vanilla JavaScript**. The 3D viewer runs entirely in the browser using the **Canvas API**, with support for mouse, touch and keyboard controls.
 
-Open **index.html** in Chrome or Edge with the project folder intact. To send a single self-contained copy for a private review, use **dist/Tattoo-Hub.html**. Both work without a connection. Instagram and Google Maps require internet access.
+## Design your tattoo
 
-In VS Code, open the **Tattoo-Hub** folder itself. Press **F5** and choose **Tattoo Hub · Open in browser**. Node.js 18 or later is needed for the preview server. The default browser opens on a free loopback port. Stop the debug session to stop the server. There is no browser debugger to attach.
+- **Body** — Choose a masculine or feminine model, pick a skin tone and adjust height, build and individual proportions.
+- **Design** — Start with a flash design, type your own lettering or load a PNG, JPG or WebP image up to 10 MB.
+- **Placement** — Choose a body area, resize and rotate the artwork, then drag it into position. Drag elsewhere to turn the model, or scroll or pinch to zoom.
 
-You can also run `npm start` and open the printed URL. Use `npm start -- 8080` to prefer a specific port. The preview binds to 127.0.0.1 only and serves the website files. No installation is needed to view, run or build the site.
+For finer adjustments, focus the viewer and hold **Shift** while using the arrow keys. **Undo** reverses the last move, and **View** brings the tattoo back into frame.
 
-## Two-minute owner demonstration
+## Other features
 
-1. Open **Our work**, select **View all 10 pieces** and choose **From sketch to skin**. The sketch and the finished outline are both visible in the studio image.
-2. Choose **Try this placement**. Use the original cat sketch or your own artwork. Select **Placement**, choose the left forearm and switch between its inner and outer surfaces.
-3. Drag the tattoo to move it across the skin. Drag elsewhere to rotate, pinch or scroll to zoom and choose **View** to find the tattoo again. Change the angle and size, then go back to **Body** and switch builds. The artwork follows its spot.
-4. Choose **Review quote**, enter a preferred date and select **Preview request**. The wording is editable. The customer can download the placement and request separately.
-5. Choose **Try the studio desk demo** to inspect the request as an artist. Update its status, close the desk and try a short piercing enquiry. Open **Studio desk** in the footer to compare the requests.
-6. Ask the artist which details are missing and whether the 3D reference would save a follow-up message.
+- **Filterable gallery** — Browse tattoos by style. Select **Try this placement** to open the designer with a sample design on the same part of the body.
+- **Interactive piercing guide** — Select a spot on the ear illustration and explore jewellery options.
+- **Image and text exports** — Save the placement as a PNG and download an editable summary of the design, dimensions and placement as a text file.
+- **Offline support** — The standalone HTML file includes the 3D model, artwork and fonts. Artwork you load stays on your device.
 
-## Fine-tuning a placement
+## How the tattoo stays in place
 
-Select an area, then choose a side where applicable. The spine, sternum and front or back of the neck use the centre automatically. The feminine form has separate cups and bikini bottoms, with additional positions on the upper chest, between the breasts, on the hips and on the buttocks. Neck and ribcage options are available on both forms.
+The [3D viewer](js/viewer.js) draws the body as a mesh of triangles. When you place a tattoo, the viewer stores the triangle beneath the centre of the artwork and its exact position within that triangle using *barycentric coordinates*.
 
-Use the four **Move tattoo** arrows for small adjustments. With the viewer focused, hold **Shift** and use the arrow keys to move the design. Left and right arrows alone rotate the body. Plus, minus and Home control the camera. **Undo** reverses the last placement or drag.
+Try changing the model’s arm size after placing a design on the forearm. As the mesh changes shape, the viewer recalculates that point so the tattoo follows the skin.
 
-The centre of the artwork must be on exposed skin. A large design may extend beyond a clothing edge or around a curve. Rotate the view and reduce its size if needed. Switching to a form that covers the current placement moves the design to an available area. Check the placement label before sharing.
+## Run locally
 
-## Data and publishing
+For a quick look, download [Tattoo-Hub.html](dist/Tattoo-Hub.html) using **Download raw file** on GitHub and open it in Chrome or Edge.
 
-- The studio desk is a simulation in the current tab. Nothing is booked or sent. Refreshing clears requests, body settings and uploads. A visitor must deliberately copy or share their request. A saved image shows the chosen placement and may reveal nearby body features.
-- The model is a visual estimate. A tattoo artist should confirm the dimensions, wrap and actual fit. The piercings illustration is a placement selector.
-- The time picker collects preferences in South Africa. It does not check opening hours or a calendar. No payment, login, messaging API, analytics or storage service is connected.
-- Before publication, obtain the studio's approved photos, wordmark, credits and contact channel. Confirm pricing, terms, services, opening hours and booking policies. The project intentionally omits unconfirmed phone numbers and expired offers.
-- For a live booking system, agree on permissions, retention of personal information and artist access, then replace the local desk with an authenticated service. Remove the demo links and change the noindex metadata only after launch approval.
+To run the project from source, use **Node.js 18 or later**. The local preview server has no external dependencies.
 
-## Project structure
+```sh
+git clone https://github.com/JamesTheEliteCoder/TattooHub_Site.git
+cd TattooHub_Site
+npm start
+```
 
-| File | Purpose |
+Open the address printed in the terminal.
+
+| Command | Purpose |
 | --- | --- |
-| index.html | Studio sections, accessible controls, forms and social links |
-| css/site.css and css/studio.css | Layout, type, colour and responsive design |
-| js/gallery.js | Studio portfolio, filters, ear and piercing selection |
-| js/viewer.js and assets/body.js | Reusable software-rendered 3D mesh, shape controls and surface anchoring |
-| js/designer.js | Customisation, flash, lettering, image processing and placement controls |
-| js/enquiries.js | Calendar checks, quote, device sharing and local file export |
-| js/desk.js | In-memory owner demonstration |
-| tools/preview.cjs | Loopback preview server |
-| tools/export.cjs | Single-file build |
+| `npm run build` | Rebuild the standalone HTML file. |
+| `npm test` | Check the offline build and local server. |
+| `npm run test:browser` | Test desktop and mobile layouts locally and offline. Build first. Requires Playwright and Chrome. |
 
-Edit the source, then run `npm run build` to refresh the portable site. Run `npm test` for asset and server checks. The optional `npm run test:browser` suite requires Playwright and Chrome on the development machine. It tests desktop and mobile layouts over localhost and offline, including a failed model download. Run the build before browser tests.
+## Assets and credits
 
-## Visual credits
+The 3D model uses the [MakeHuman hm08 mesh and adult morph targets](https://github.com/makehumancommunity/makehuman/tree/master/makehuman/data) under CC0. The Anton typeface is included under the [SIL Open Font License](assets/anton-license.txt).
 
-The cover is AI-generated and illustrative. Ten gallery images are excerpts from the supplied Instagram recording for private review. Flash art and the interactive piercing illustration were made for the prototype. The 3D viewer uses adapted [MakeHuman hm08 core mesh and adult morph targets](https://github.com/makehumancommunity/makehuman/tree/master/makehuman/data) under CC0. The Anton typeface is included with the SIL Open Font License in assets/anton-license.txt.
-
+Gallery images are from Tattoo Hub Braam’s Instagram portfolio. The cover image is AI-generated.
